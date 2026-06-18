@@ -22,7 +22,7 @@ jobs:
 
       - name: Create RDP User with Secure Password
         run: |
-          $username = "Bonnex"
+          $username = "Administrator"
           $password = "KopiHitam@#!123"
           
           $securePass = ConvertTo-SecureString $password -AsPlainText -Force
@@ -38,17 +38,10 @@ jobs:
 
       - name: Install Development Tools (Node.js, WinRAR, VS Code, Waterfox)
         run: |
-          Write-Host "Installing Node.js, WinRAR, VS Code, and Waterfox via Chocolatey..."
+          Write-Host "Installing Node.js, WinRAR via Chocolatey..."
           # Semua aplikasi diinstal menggunakan Chocolatey yang sudah pasti aktif di runner
-          choco install nodejs.install winrar vscode waterfox -y --no-progress
+          choco install nodejs.install winrar -y --no-progress
 
-          Write-Host "Setting Waterfox as Default Browser (Registry Method)..."
-          # Mencoba mendaftarkan Waterfox untuk protokol HTTP & HTTPS via Registry
-          $regPath = "HKLM:\SOFTWARE\Clients\StartMenuInternet\Waterfox"
-          if (Test-Path $regPath) {
-              Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Shell\Associations\UrlAssociations\http\UserChoice" -Name "ProgId" -Value "WaterfoxURL" -Force -ErrorAction SilentlyContinue
-              Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice" -Name "ProgId" -Value "WaterfoxURL" -Force -ErrorAction SilentlyContinue
-          }
           Write-Host "Installation completed successfully!"
 
       - name: Install Tailscale
@@ -91,7 +84,7 @@ jobs:
         run: |
           Write-Host "`n=== RDP ACCESS ==="
           Write-Host "Address: $env:TAILSCALE_IP"
-          Write-Host "Username: Bonnex"
+          Write-Host "Username: Administrator"
           Write-Host "Password: KopiHitam@#!123"
           Write-Host "==================`n"
           
